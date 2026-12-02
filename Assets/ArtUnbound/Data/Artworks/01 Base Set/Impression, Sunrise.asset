@@ -26,7 +26,7 @@ MonoBehaviour:
   fullImage: {fileID: 21300000, guid: 90f5ebee2a1edb94f830b9ff7c547d18, type: 3}
   previewTexture: {fileID: 0}
   puzzleTexture: {fileID: 0}
-  isFree: 1
+  isFree: 0
   isBaseContent: 1
   requiresUnlock: 0
   unlockWeek: 0

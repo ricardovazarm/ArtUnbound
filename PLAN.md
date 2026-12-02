@@ -1,30 +1,30 @@
-# PLAN.md — Estado del proyecto (actualizado 2026-11-25)
+# PLAN.md — Estado del proyecto (actualizado 2026-12-01)
 
 ## Handoff
 
 - **Bloqueos:** ninguno. Árbol: `Main.unity` queda con `enableDevCheats: 1` sin commitear a
-  propósito (cédula y lámpara desbloqueadas; el botón "DEV" no sale porque `showDevButton`
-  está apagado). El **Quest 3** y el **Quest 2** traen el mismo APK del 2026-11-22 19:42
-  (2.2.1) con ese estado; en el Quest 2 es instalación limpia del 2026-11-25 y **nunca se ha
-  abierto ahí** (ver "Trabajo 2026-11-25").
+  propósito (cédula y lámpara desbloqueadas; botón "DEV" oculto por `showDevButton`). El
+  **Quest 3** trae el APK del 2026-12-01 20:15 (3 obras gratis); el **Quest 2** sigue con el
+  del 2026-11-22 (12 gratis) y **nunca se ha abierto ahí**.
 - **Decisiones que dependen del usuario:**
-  - ¿Liberar el `ARAnchor` viejo al reposicionar/quitar un cuadro? Hoy se queda vivo en la
-    escena (fuga por sesión; ver "Trabajo 2026-11-22, segunda tanda"). Recomendado hacerlo
-    después de las capturas.
+  - ¿Liberar el `ARAnchor` viejo al reposicionar/quitar un cuadro? (fuga por sesión; ver
+    "Trabajo 2026-11-22, segunda tanda"). Recomendado después de las capturas.
   - Sin trackear, commitear o ignorar: `AGENTS.md`, `.agents/`, `.codex/`,
     `scripts/Export-StoreImage.ps1` y `GeneratedAssets/` (86 MB).
   - `enableDevCheats` a 0 antes de cualquier build de release.
   - ¿El baño de luz de la lámpara se quita también en VR? Hoy se quitó en los dos modos.
   - Bug del gatillo que deja de responder: ¿resuelto? Si sí, retirar los logs `DIAG`.
-  - **Dos placas inalcanzables:** ¿bajar los umbrales de `master_author_johannes_vermeer`
-    (11→10) y `grandmaster_movement_dutch_golden_age` (36→35)? Ver "segunda tanda 2026-11-25".
-- **Pendientes chicos:** primer arranque en el Quest 2 (VR en frío, con controles y logcat
-  grabando); ver en el visor la lámpara sin baño de luz, reposicionar una de dos
-  copias de la misma obra, y lo de "Trabajo 2026-11-16"; 5 capturas 2560×1440 y tráiler; ¿las
-  placas Museum Label / Frame / Picture Light se distinguen en la miniatura? (mismo prefab);
-  `unity pipeline install` en los otros proyectos de Unity; el `CLAUDE.md` del proyecto está
-  rancio (marcos por dificultad, 0.4 m, Quest 3/Pro) y el GDD v6.1 ya no; al asset de "The
-  Jewish Bride" le falta la comilla de cierre en `title`.
+  - Dos placas inalcanzables: ¿bajar umbrales de `master_author_johannes_vermeer` (11→10) y
+    `grandmaster_movement_dutch_golden_age` (36→35)?
+  - ¿Ofrecer la compra al colgar la tercera obra gratis? Hoy el botón solo sale al abrir el
+    detalle de una obra bloqueada.
+- **Pendientes chicos:** ver los candados con una cuenta SIN compra (el Quest 3 ya compró el
+  catálogo) e instalar el APK nuevo en el Quest 2; primer arranque del Quest 2 (VR en frío,
+  logcat grabando); lámpara sin baño de luz, reposicionar una de dos copias y lo de "Trabajo
+  2026-11-16"; 5 capturas 2560×1440 y tráiler; si el texto de la tienda dice "12 obras",
+  cambiarlo a 3; `CLAUDE.md` del proyecto rancio; comilla de cierre en el `title` de "The
+  Jewish Bride"; `unity self-update` (CLI 1.0.1 → 1.1.0) y `unity pipeline install` en los
+  otros proyectos.
 
 > Fuente de verdad del avance. Al iniciar cada sesión, leer este archivo y retomar desde
 > la primera fase no completada.
@@ -326,6 +326,52 @@ gratuitas salgan primero. No se actualizó el `CLAUDE.md` del proyecto (rancio) 
 comentarios de `CollectibleKind.cs`/`PopulateCollection` que dicen que las mejoras no son
 colgables: fuera del alcance pedido.
 
+## Trabajo 2026-12-01 (tier gratis de 12 a 3 obras y build por línea de comandos)
+
+Sesión de ajuste de monetización; no cierra ninguna fase.
+
+- **Tier gratis: 3 obras.** Quedan con `isFree: 1` solo *Mona Lisa*, *The Starry Night* y
+  *The Birth of Venus*; se apagó en las otras nueve (assets en
+  `Assets/ArtUnbound/Data/Artworks/01 Base Set/`). En `ArtworkCatalog.asset` Venus pasó al
+  tercer lugar y *Girl with a Pearl Earring* al cuarto. No cambió lógica: el candado sigue
+  siendo `PackPurchaseService.IsArtworkLocked` (`!isFree && !IsCatalogPurchased()`). Solo se
+  corrigió el tooltip de `ArtworkDefinition.isFree` ("Solo 3").
+- **GDD v6.1 actualizado** (§4.1 y §12): 3 gratuitas, 248 de pago, la razón y la tabla nueva.
+- **Build sin editor.** El editor estaba ocupado por otro proyecto (y su MCP), así que se
+  agregó `Assets/ArtUnbound/Scripts/Editor/CommandLineBuild.cs` (método
+  `ArtUnbound.EditorTools.CommandLineBuild.BuildAndroid`) y se construyó con `unity build` en
+  batchmode. Receta en P-016.
+
+**Qué quedó probado:** compilación en batchmode con Unity 6000.3.10f1 (exit 0, 0 `error CS`;
+no hay tests) y después el build: `Build Finished, Result: Success`, 0 errores,
+`ArtUnbound_v1.apk` 591 MB de las 20:15. Instalado en el Quest 3 con `adb install -r`
+(`Success`, versión 2.2.1, `lastUpdateTime` 2026-12-01 20:16:09, conserva `save.json`).
+
+**Pendiente de verificar en el visor (nadie lo ha visto):**
+- Que el catálogo abra con Mona Lisa, The Starry Night y The Birth of Venus al inicio.
+- Que las otras 248 salgan con candado y botón de compra. **En el Quest 3 no se va a ver:**
+  esa cuenta compró `catalog_complete` el 2026-07-12 y todo sale desbloqueado. Hace falta
+  una cuenta sin compra (el Quest 2, si usa otra cuenta, con el APK nuevo instalado).
+- Que las obras ya completadas o colgadas que ahora quedan bloqueadas no se rompan en un
+  save sin compra (no se revisó qué hace el juego con ellas).
+
+**Qué NO se hizo y por qué:** no se instaló el APK nuevo en el Quest 2 (no estaba conectado);
+no se tocó el texto de la tienda en el Dashboard (lo edita el usuario; no consta si menciona
+"12"); no se agregó una oferta de compra al colgar la tercera obra (decisión del usuario);
+no se tocó `enableDevCheats`; no se actualizó el Unity CLI.
+
+### Decisiones
+- **DS.11** Tier gratis de 3 obras en vez de 12. En una habitación real caben 4 o 5 cuadros:
+  con 12 el jugador llena la pared sin pagar. Tres obras son 9 rompecabezas y unos 45 minutos
+  como mínimo (15 min el más corto, medido por el usuario). Descartado 5 o 6 (propuesta
+  inicial de Claude): también llenaba la pared.
+- **DS.12** Tercera gratuita *The Birth of Venus* y no *Girl with a Pearl Earring*: la de la
+  perla tiene casi medio lienzo en negro liso y, con la Mona Lisa, dejaba dos de tres obras
+  con muchas piezas casi idénticas.
+- **DS.13** Build con script propio en batchmode en vez de esperar el editor: el MCP estaba
+  en uso por otro proyecto. Usa `BuildOptions.None` y las escenas habilitadas de Build
+  Settings.
+
 ---
 
 ## FASE A — Últimos pendientes del Editor (RETIRADA 2026-11-22, no aplica)
@@ -362,6 +408,8 @@ para esto; ver la sección "Verificacion end-to-end" del doc de alineación).
   y se reposiciona de forma independiente al reabrir.
 - **Fixes 2026-10-29:** los 4 puntos "Mirar" de esa sección + el ancla única de UI
   (menú y board aparecen a distancia/altura cómodas al arrancar).
+- **Tier gratis de 3 (2026-12-01):** con una cuenta sin compra, solo Mona Lisa, The Starry
+  Night y The Birth of Venus son jugables; el resto muestra candado y botón de compra.
 
 **Estado:** ☐ Pendiente
 
@@ -383,14 +431,17 @@ compra y ver el catálogo desbloqueado sin re-comprar.
 
 ## Siguiente paso concreto
 
-Primero, abrir la app en el **Quest 2** con controles y logcat grabando (P-012, con
-`-s 1WMHH843T01084`) y revisar los puntos de "Trabajo 2026-11-25": es instalación limpia y
-ahí arranca directo en VR, camino que nunca se ha probado.
+Primero, ponerse el **Quest 3** y confirmar el orden nuevo del catálogo (las tres gratuitas al
+inicio). Los candados no se ven ahí porque esa cuenta ya compró.
 
-Después, con el APK del 2026-11-22 19:42 que ya está en los dos visores (botón "DEV" ya
-verificado fuera en el Quest 3): tomar las 5 capturas de 2560×1440, confirmar que las lámparas ya no pintan luz sobre la
-pintura, reposicionar una de dos copias de la misma obra, y recorrer los puntos de "Trabajo
-2026-11-16" y los 4 "Mirar" de "Fixes 2026-10-29" con logcat grabando desde antes (P-012).
+Después, conectar el **Quest 2**, instalarle `ArtUnbound_v1.apk` del 2026-12-01 (P-015, con
+`-s 1WMHH843T01084`) y abrirlo con controles y logcat grabando (P-012): es instalación limpia,
+arranca directo en VR (camino nunca probado; ver "Trabajo 2026-11-25") y, si su cuenta no ha
+comprado, es donde se ven los candados del tier gratis de 3.
+
+Luego las 5 capturas de 2560×1440 con el APK nuevo, confirmar que las lámparas ya no pintan
+luz sobre la pintura, reposicionar una de dos copias de la misma obra, y recorrer los puntos de
+"Trabajo 2026-11-16" y los 4 "Mirar" de "Fixes 2026-10-29" con logcat grabando desde antes.
 Eso es la Fase B. Si algo falla, abrir sesión con el log. Después de las capturas: decidir el
 arreglo de la fuga de `ARAnchor` y la Fase C (dashboard). En paralelo, para la tienda: el
 tráiler.

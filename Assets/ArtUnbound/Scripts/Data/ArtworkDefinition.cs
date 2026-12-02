@@ -45,7 +45,7 @@ namespace ArtUnbound.Data
         public Texture2D puzzleTexture;
 
         [Header("Unlock Settings")]
-        [Tooltip("Si esta marcada, la obra es jugable gratis sin comprar el catalogo. Solo 12 deben estar en true.")]
+        [Tooltip("Si esta marcada, la obra es jugable gratis sin comprar el catalogo. Solo 3 deben estar en true.")]
         public bool isFree = false;
 
         // OBSOLETOS: el modelo de desbloqueo semanal fue retirado. El gate ahora es

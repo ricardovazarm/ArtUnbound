@@ -63,7 +63,7 @@ El menú principal es un panel flotante en espacio MR/VR, colocado a 0.75 m del 
 - Toggle **"Show tutorial"**: vuelve a activar el tutorial de mano fantasma sin reiniciar (ver 4.9).
 
 **Cuerpo central — Catálogo de obras**
-- Cuadrícula paginada de miniaturas, cada una con su título. Por defecto muestra primero las 12 obras gratuitas y, al hacer scroll, el resto del catálogo.
+- Cuadrícula paginada de miniaturas, cada una con su título. Por defecto muestra primero las 3 obras gratuitas y, al hacer scroll, el resto del catálogo.
 - Las obras completadas muestran un **badge de completada**: una palomita dentro de un círculo (`icon_completed`), colocada en una esquina de la miniatura sobre un pequeño disco oscuro para que sea legible sobre cualquier obra. Indica que la obra fue armada; no varía según el tamaño elegido. **No se usa una medalla para esto** (la medalla se reserva para hitos; ver sección 8).
 - Las obras **bloqueadas** se muestran **a imagen completa, sin candado encima**: la miniatura nunca se tapa. El único indicador de bloqueo es un **pequeño candado** (`icon_lock`) en una esquina (distinta a la del badge de completada), también sobre disco oscuro. El deseo de compra nace de ver la obra, no de esconderla.
 - **Búsqueda integrada en el propio catálogo** (no hay pantalla de búsqueda separada): un campo de búsqueda sobre el grid. Con el campo vacío se ve el catálogo completo; al escribir, el mismo grid se filtra in-situ. Los **chips de filtro tocables** (por movimiento, artista y estado) están diferidos y no existen todavía. Ver sección 11.7.
@@ -556,11 +556,11 @@ Base de panel `#1C1916`; panel del modal de detalle (100% opaco) `#18130F` — u
 
 ### 12.1. Estructura Free-to-Play
 
-Art Unbound se distribuye como una **aplicación gratuita** en la Meta Quest Store. La app gratuita incluye un conjunto inicial de **12 obras icónicas** completamente jugables, junto con todas las funcionalidades del juego (modos MR y VR, sistema de colgado, sistema de recompensas y progresión).
+Art Unbound se distribuye como una **aplicación gratuita** en la Meta Quest Store. La app gratuita incluye un conjunto inicial de **3 obras icónicas** completamente jugables (9 rompecabezas contando las tres dificultades; unos 45 minutos de juego como mínimo), junto con todas las funcionalidades del juego (modos MR y VR, sistema de colgado, sistema de recompensas y progresión).
 
 ### 12.2. Desbloqueo del Catálogo Completo
 
-El catálogo completo se desbloquea con una **compra única de $9.99 USD**, que otorga acceso permanente a las **239 obras restantes** (251 en total). Es una compra única, no una suscripción, implementada como un add-on de Meta IAP (`catalog_complete`); el precio que ve cada jugador es el localizado por Meta para su región.
+El catálogo completo se desbloquea con una **compra única de $9.99 USD**, que otorga acceso permanente a las **248 obras restantes** (251 en total). Es una compra única, no una suscripción, implementada como un add-on de Meta IAP (`catalog_complete`); el precio que ve cada jugador es el localizado por Meta para su región.
 
 - **No existe una sección de tienda.** El desbloqueo se ofrece de forma contextual: al abrir el detalle de cualquier obra bloqueada, en lugar de los botones de tamaño aparece un **botón de compra**. Tocarlo dispara el desbloqueo único de **todo** el catálogo (no es compra por obra).
 - No existen packs temáticos ni bundles.
@@ -568,24 +568,15 @@ El catálogo completo se desbloquea con una **compra única de $9.99 USD**, que 
 
 ### 12.3. Selección del Tier Gratuito
 
-Las **12 obras gratuitas** se eligieron por **máximo reconocimiento** (que el jugador diga "¡esa la conozco!") combinado con **variedad de formato, paleta y textura de armado**, para que el tier gratis muestre el rango del catálogo y despierte ganas de más. Criterio adicional de protección del incentivo de colección: **un solo Monet y un solo Van Gogh** en el tier gratis (no regalar las cartas que mueven las placas de Maestro).
+Las **3 obras gratuitas** se eligieron por **máximo reconocimiento** (que el jugador diga "¡esa la conozco!") y porque se arman bien: color y detalle en buena parte del lienzo. Son tres y no más porque en una habitación real caben 4 o 5 cuadros colgados: con tres, el jugador arma, cuelga y todavía le queda pared por llenar, que es el momento en que se ofrece el catálogo completo. (Hasta noviembre de 2026 eran 12.)
 
 | # | Obra | Artista | Movimiento |
 |---|------|---------|------------|
 | 1 | Mona Lisa | Leonardo da Vinci | Renaissance |
 | 2 | The Starry Night | Vincent van Gogh | Post-Impressionism |
-| 3 | Girl with a Pearl Earring | Johannes Vermeer | Dutch Golden Age |
-| 4 | The Birth of Venus | Sandro Botticelli | Renaissance |
-| 5 | The Kiss (Gustav Klimt) | Gustav Klimt | Symbolism |
-| 6 | A Sunday on La Grande Jatte | Georges Seurat | Post-Impressionism |
-| 7 | Impression, Sunrise | Claude Monet | Impressionism |
-| 8 | The Night Watch | Rembrandt van Rijn | Dutch Golden Age |
-| 9 | The Creation of Adam | Michelangelo | Renaissance |
-| 10 | Wanderer above the Sea of Fog | Caspar David Friedrich | Romanticism |
-| 11 | Whistler's Mother | James McNeill Whistler | Realism |
-| 12 | Las Meninas | Diego Velazquez | Baroque |
+| 3 | The Birth of Venus | Sandro Botticelli | Renaissance |
 
-Cubre Renacimiento, Post-impresionismo, Siglo de Oro Holandés, Simbolismo, Impresionismo, Romanticismo, Realismo y Barroco, con mezcla de formatos (vertical, horizontal, panorámico, casi cuadrado) y de texturas de armado (puntillismo, fresco, claroscuro). Se descartó deliberadamente del tier gratis *The Garden of Earthly Delights* (Bosch) por ser demasiado densa/perturbadora para una primera impresión contemplativa; permanece en el catálogo de pago.
+Se descartó *Girl with a Pearl Earring* como tercera obra gratuita: casi la mitad del lienzo es negro liso y, junto con la Mona Lisa, dejaba dos de tres obras con muchas piezas casi idénticas. Con el tier gratis no se alcanza ninguna mejora de presentación (la primera pide 10 obras completadas).
 
 ---
 

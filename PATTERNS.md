@@ -88,3 +88,12 @@ Una línea por patrón. Solo lo que costó trabajo aprender y el `/clear` borrar
   adb del editor (ruta en P-012): `adb install -r ArtUnbound_v1.apk` (conserva `save.json`) y
   comprobar `adb shell dumpsys package com.ajolotestudios.artunbound | grep lastUpdateTime`.
   (2026-11-22)
+- **P-016** · Build de Android SIN editor — `unity build . --target Android` solo NO construye
+  ("Target Android has no built-in command-line build") y, lanzado con `| tail`, la tarea reporta
+  exit 0 aunque fallo: revisar siempre la fecha del APK. Receta que si funciona (batchmode, ~2 min
+  con cache): `unity build . --target Android --execute-method
+  ArtUnbound.EditorTools.CommandLineBuild.BuildAndroid -o <ruta absoluta>/ArtUnbound_v1.apk
+  --allow-dirty-build --no-provenance --no-tail --log-file <log>`. Exige que NO exista
+  `Temp/UnityLockfile` de ESTE proyecto; otro editor abierto con otro proyecto no estorba. Verde =
+  `Build Finished, Result: Success` en el log y APK con fecha nueva. Los errores `[license] Code
+  404 ... entitlement` del log son ruido. Instalar como en P-015. (2026-12-01)
